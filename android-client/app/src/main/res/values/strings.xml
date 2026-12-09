@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chronos 718 Mobile</string>
+    <string name="connecting_server">Connecting to Revision 718 World...</string>
+    <string name="checking_cache">Checking Game Cache Integrity...</string>
+    <string name="downloading_cache">Downloading 718 Cache (%1$d%%)...</string>
+    <string name="cache_complete">Cache Verified. Launching Engine...</string>
+    <string name="login_button">Enter World</string>
+</resources>

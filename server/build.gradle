@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.chronos718.server'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Netty for asynchronous event-driven network I/O
+    implementation 'io.netty:netty-all:4.1.100.Final'
+
+    // Google GSON for loading OpenRS2 XTEA keys JSON
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // SLF4J logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+application {
+    mainClass = 'org.chronos718.server.ServerLauncher'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}

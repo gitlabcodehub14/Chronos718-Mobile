@@ -1,0 +1,6 @@
+{
+  "name": "Chronos 718 - Mobile RSPS Engine & Project Studio",
+  "description": "Modular starter codebase, OpenRS2 cache tools, and Android mobile build suite for Revision 718 pre-EoC servers and clients.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

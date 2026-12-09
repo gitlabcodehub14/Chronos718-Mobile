@@ -7,7 +7,7 @@
   "theme": {},
   "features": {},
   "name": "Chronos718-mobile",
-  "id": "com.example.myapp",
+  "id": "org.chronos718.mobile",
   "versionName": "1.0.0",
   "versionCode": 1,
   "minSdk": 24,

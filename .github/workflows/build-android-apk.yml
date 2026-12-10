@@ -47,7 +47,7 @@ jobs:
       - name: Build Android Client APK (Debug)
         run: |
           cd android-client
-          gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v5

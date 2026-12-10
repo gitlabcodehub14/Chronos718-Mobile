@@ -2,57 +2,39 @@ name: Build Android Mobile RSPS Client APK
 
 on:
   push:
-    branches: [ "main", "master" ]
-    paths:
-      - 'android-client/**'
-      - '.github/workflows/build-android-apk.yml'
-  pull_request:
-    branches: [ "main", "master" ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build:
     name: Build Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 1
+        uses: actions/checkout@v4
 
       - name: Set up Java JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
-          cache: 'gradle'
 
       - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v4
-        with:
-          cmdline-tools-version: '11076708'
+        uses: android-actions/setup-android@v3
 
       - name: Install Android Build Tools and NDK
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653" "cmake;3.22.1"
+        run: sdkmanager "build-tools;34.0.0" "platforms;android-34" "ndk;26.1.10909125"
 
-      - name: Make Gradle Wrapper Executable
-        run: |
-          cd android-client
-          chmod +x gradlew || true
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build Android Client APK (Debug)
-        run: |
-          cd android-client
-          ./gradlew assembleDebug --no-daemon --stacktrace
+        working-directory: android-client
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload Debug APK Artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v4
         with:
-          name: Chronos718-Mobile-Debug-APK
-          path: android-client/app/build/outputs/apk/debug/*.apk
-          retention-days: 14
-          if-no-files-found: error
+          name: chronos718-debug-apk
+          path: android-client/**/build/outputs/apk/debug/*.apk

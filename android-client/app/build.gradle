@@ -53,6 +53,15 @@ android {
     buildFeatures {
         viewBinding true
     }
+
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/io.netty.versions.properties',
+                'META-INF/INDEX.LIST'
+            ]
+        }
+    }
 }
 
 dependencies {
@@ -67,3 +76,4 @@ dependencies {
     // Fast ZIP & archive processing
     implementation 'org.apache.commons:commons-compress:1.24.0'
 }
+

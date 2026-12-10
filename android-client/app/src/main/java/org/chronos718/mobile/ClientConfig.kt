@@ -15,7 +15,7 @@ object ClientConfig {
 
     // Server Network Settings
     // Replace with your public VPS IP address or localhost for local testing
-    var SERVER_HOST = "10.0.2.2" // 10.0.2.2 is Android emulator host loopback
+    var SERVER_HOST = "0.0.0.0" // 10.0.2.2 is Android emulator host loopback
     var SERVER_PORT = 43594
 
     // Cache Downloading Settings
